@@ -30,7 +30,7 @@ footer{margin-top:35px;background:#102d26;color:white;padding:28px 5%;line-heigh
 </div></header>
 <section class="hero"><h1>عالم كامل لحيوانك الأليف 🐶🐱</h1><p>أكل وشرب وعناية وألعاب ومستلزمات تربية للقطط والكلاب والطيور والأسماك والأرانب والقوارض وغيرها.<br>اختار القسم، دور على المنتج، وابعت طلبك على واتساب.</p></section>
 <main class="wrap">
-<div class="notice">ملاحظة: المنتجات الموجودة هنا قائمة تأسيسية شاملة. الأسعار غير مضافة حتى لا نعرض أسعارًا غير مؤكدة؛ ستظهر عبارة «السعر عند الطلب» لحين إدخال أسعارك الفعلية، ويمكن استبدال الرموز بصور المنتجات الأصلية.</div>
+<div class="notice">ملاحظة: المنتجات الموجودة هنا قائمة تأسيسية شاملة. الأسعار غير مضافة حتى لا نعرض أسعارًا غير مؤكدة؛ ستظهر عبارة «0 جنيه مصري» لحين إدخال أسعارك الفعلية، ويمكن استبدال الرموز بصور المنتجات الأصلية.</div>
 <div class="tools"><input id="search" placeholder="ابحث عن منتج..." oninput="render()"><select id="sort" onchange="render()"><option value="default">ترتيب المنتجات</option><option value="az">الاسم أ - ي</option></select></div>
 <div class="categories" id="categories"></div>
 <div class="section-title"><h2 id="heading">كل المنتجات</h2><span class="count" id="resultCount"></span></div>
@@ -74,7 +74,7 @@ function render(){
  if(document.getElementById("sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
  document.getElementById("heading").textContent=active==="الكل"?"كل المنتجات":active;
  document.getElementById("resultCount").textContent=list.length+" منتج";
- document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.icon}</div><div class="info"><span class="tag">${p.category} · ${p.type}</span><div class="name">${p.name}</div><div class="price">السعر عند الطلب</div><button class="add" onclick="addToCart(${p.id})">أضف إلى السلة</button></div></article>`).join(""):'<div class="empty">مفيش منتجات مطابقة للبحث.</div>';
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.icon}</div><div class="info"><span class="tag">${p.category} · ${p.type}</span><div class="name">${p.name}</div><div class="price">0 جنيه مصري</div><button class="add" onclick="addToCart(${p.id})">أضف إلى السلة</button></div></article>`).join(""):'<div class="empty">مفيش منتجات مطابقة للبحث.</div>';
 }
 function addToCart(id){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart()}
 function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="cart-row"><div><b>${p.name}</b><br><small>${p.category}</small></div><div>× ${p.qty} <button class="close" onclick="removeItem(${p.id})">حذف</button></div></div>`).join(""):'<div class="empty">السلة فارغة حاليًا</div>'}
